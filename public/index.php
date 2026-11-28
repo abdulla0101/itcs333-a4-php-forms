@@ -19,7 +19,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $message = isset($_POST["message"]) && is_string($_POST["message"])
         ? $_POST["message"] : "";
 
-    // Validate name
+    // Check name input
     if (!validate_required($name)) {
         $errors["name"] = "Name is required.";
     } else if (!validate_length($name, 2, 60)) {
